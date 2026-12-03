@@ -4,27 +4,75 @@
 		"abort": {
 			"already_configured": "L'appareil est déjà configuré",
 			"reconfigure_successful": "Reconfiguration réussie",
+			"reauth_successful": "Réauthentification réussie",
 			"already_in_progress": "Une configuration est déjà en cours pour cette intégration"
 		},
 		"error": {
 			"cannot_connect": "Échec de la connexion",
 			"invalid_auth": "Authentification invalide",
 			"invalid_settings": "Paramètres invalides",
-			"unknown": "Erreur inattendue"
+			"unknown": "Erreur inattendue",
+			"invalid_formula": "Impossible de lire cette formule",
+			"unsupported_index": "Cette formule utilise un autre index que celui choisi (par exemple un terme Endex non nul). Ce n'est pas pris en charge.",
+			"no_rates": "Saisissez au moins une formule",
+			"index_unavailable": "Impossible de récupérer les valeurs d'index publiques. Réessayez plus tard."
 		},
 		"step": {
 			"user": {
-				"title": "My Luminus - Ajouter un appareil",
+				"title": "My Luminus - Ajouter",
+				"description": "Comment les prix doivent-ils être récupérés ?",
+				"menu_options": {
+					"formula": "Calculer avec la formule de mon contrat (sans connexion)",
+					"login": "Se connecter à My Luminus"
+				}
+			},
+			"login": {
+				"title": "My Luminus - Connexion",
 				"data": {
-					"password": "Mot de passe",
-					"username": "Nom d'utilisateur (e-mail)"
+					"username": "Nom d'utilisateur (e-mail)",
+					"password": "Mot de passe"
+				}
+			},
+			"formula": {
+				"title": "Formule du contrat",
+				"description": "Copiez les formules de prix de la rubrique « Formules tarifaires » de votre contrat Luminus, par exemple `0,1090 x Belpex + 4,1952`. Remplissez uniquement vos tarifs et laissez les autres vides. Les valeurs d'index proviennent de la page publique de marché de Luminus Business, aucune connexion n'est donc nécessaire.",
+				"data": {
+					"name": "Nom",
+					"index_type": "Index utilisé dans votre formule",
+					"formula_unit": "Unité du résultat",
+					"vat_percent": "TVA",
+					"fixed_fee": "Redevance fixe (EUR/an, TVA incl.)",
+					"single": "Compteur simple",
+					"dual_day": "Compteur bihoraire - heures pleines",
+					"dual_night": "Compteur bihoraire - heures creuses",
+					"exclusive_night": "Exclusif nuit",
+					"injection_single": "Injection - simple",
+					"injection_dual_day": "Injection - heures pleines",
+					"injection_dual_night": "Injection - heures creuses"
+				},
+				"data_description": {
+					"index_type": "ComfyFlex et les contrats similaires utilisent la moyenne trimestrielle du Belpex.",
+					"formula_unit": "Les contrats récents donnent des c€/kWh (p. ex. + 4,1952). Les anciennes formules comme 0.0010881 x Belpex + 0.014342 donnent des EUR/kWh.",
+					"vat_percent": "Appliquée au prélèvement, pas à l'injection."
 				}
 			},
 			"reconfigure": {
+				"title": "Mettre à jour le mot de passe",
+				"description": "Saisissez le mot de passe My Luminus pour {username}.",
 				"data": {
-					"password": "Mot de passe",
-					"username": "Nom d'utilisateur (e-mail)"
+					"password": "Mot de passe"
 				}
+			},
+			"reauth_confirm": {
+				"title": "Échec de connexion à Luminus",
+				"description": "Luminus a refusé le mot de passe enregistré pour {username}. Saisissez le mot de passe actuel.",
+				"data": {
+					"password": "Mot de passe"
+				}
+			},
+			"settings": {
+				"title": "Sélectionnez les tarifs",
+				"description": "Sélectionnez un tarif pour chaque numéro EAN."
 			}
 		}
 	},
@@ -77,6 +125,36 @@
 			},
 			"single_day": {
 				"name": "Compteur simple jour"
+			},
+			"index_value": {
+				"name": "Valeur de l'index"
+			},
+			"index_period": {
+				"name": "Période de l'index"
+			}
+		}
+	},
+	"selector": {
+		"meter_type_selector": {
+			"options": {
+				"dual": "Bihoraire",
+				"single": "Simple",
+				"seasonal": "Saisonnier",
+				"dual_exclusive_night": "Bihoraire exclusif nuit",
+				"single_exclusive_night": "Simple exclusif nuit"
+			}
+		},
+		"index_type_selector": {
+			"options": {
+				"belpex_quarter": "Belpex - moyenne trimestrielle (trimestre précédent)",
+				"belpex_month": "Belpex - mensuel (mois précédent)",
+				"ttf_month": "TTF day-ahead - mensuel (gaz)"
+			}
+		},
+		"formula_unit_selector": {
+			"options": {
+				"cent_per_kwh": "c€/kWh",
+				"eur_per_kwh": "EUR/kWh"
 			}
 		}
 	}

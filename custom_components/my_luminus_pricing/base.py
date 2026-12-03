@@ -78,8 +78,9 @@ class LuminusBaseEntity(CoordinatorEntity):
         # Device identifiers should be unique, so use your integration name (DOMAIN)
         # and a device uuid, mac address or some other unique attribute.
         # ----------------------------------------------------------------------------
+        display_name = self.coordinator.get_device_parameter(self.device_id, "display_name")
         return DeviceInfo(
-            name=f"{self.coordinator.get_device_parameter(self.device_id, "device_type")} {self.coordinator.get_device_parameter(self.device_id, "device_id")}",
+            name=display_name or f"{self.coordinator.get_device_parameter(self.device_id, "device_type")} {self.coordinator.get_device_parameter(self.device_id, "device_id")}",
             #friendly_name=self.coordinator.get_device_parameter(self.device_id, "device_name"),
             manufacturer="Luminus",
             #model='Electricity meter',

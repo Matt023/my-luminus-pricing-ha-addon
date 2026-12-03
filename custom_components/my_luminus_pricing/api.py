@@ -173,28 +173,49 @@ class API:
                 r = self.session.get(url, timeout=HTTP_TIMEOUT, allow_redirects=False)
                 
             if(r.status_code != requests.codes.ok):
-                _LOGGER.warning("Luminus response error", r.url, r.status_code, r.text)
+                _LOGGER.warning("Luminus response error for %s: HTTP %s", r.url, r.status_code)
                 self.isLoggedIn = False
-                raise APIConnectionError("Error connecting to api")
+                raise APIConnectionError(f"Error connecting to api (HTTP {r.status_code})")
             return r.json()
+        except (APIAuthError, APIConnectionError):
+            self.isLoggedIn = False
+            raise
         except requests.exceptions.ConnectTimeout as err:
             self.isLoggedIn = False
             raise APIConnectionError("Timeout connecting to api") from err
         except Exception as err:
             self.isLoggedIn = False
-            raise APIConnectionError(err)
-        
+            raise APIConnectionError(err) from err
+
     def login(self):
-        
+
         if self.mock or self.isLoggedIn:
-        #if self.mock:
             return
-            
+
+        try:
+            self._login()
+        except (APIAuthError, APIConnectionError):
+            self.isLoggedIn = False
+            raise
+        except requests.exceptions.RequestException as err:
+            self.isLoggedIn = False
+            raise APIConnectionError(f"Error connecting to Luminus login: {err}") from err
+
+    def _get_login_state(self) -> str:
+        r = self.session.get("https://www.luminus.be/myluminus/nl/", timeout=30)
+        candidate_urls = [r.url] + [h.headers.get('location', '') for h in reversed(r.history)]
+        for url in candidate_urls:
+            state = parse_qs(urlparse(url).query).get('state')
+            if state:
+                return state[0]
+        raise APIConnectionError(
+            f"Luminus did not redirect to the login page (HTTP {r.status_code}, {len(r.history)} redirects). "
+            "The site may be in maintenance or blocking the request."
+        )
+
+    def _login(self):
         _LOGGER.debug('Luminus Login called!')
-        r = self.session.get(f"https://www.luminus.be/myluminus/nl/", timeout=30)
-        u = urlparse(r.history[-1].headers['location'])
-        q = parse_qs(u.query)
-        s = q['state'][0]
+        s = self._get_login_state()
 
         authUriQry = { 'state': s}
         idHeaders = { 
@@ -212,7 +233,7 @@ class API:
         }
         idReq = self.session.post('https://login.luminus.be/u/login/identifier', params=authUriQry, data=idReqBody, timeout=30, headers=idHeaders)
         if(idReq.status_code != requests.codes.ok):
-            raise APIAuthError()
+            raise APIAuthError(f"Luminus rejected the username step (HTTP {idReq.status_code})")
             
         authHeaders = { 
             'Origin': 'https://login.luminus.be', 
@@ -229,7 +250,7 @@ class API:
         
         self.isLoggedIn = authReq.status_code == requests.codes.ok
         if(not self.isLoggedIn):
-            raise APIAuthError()
+            raise APIAuthError(f"Luminus rejected the password step (HTTP {authReq.status_code})")
             
         
         #_LOGGER.info("Get Overview accounts", overviewReq.status_code, overviewReq.text)

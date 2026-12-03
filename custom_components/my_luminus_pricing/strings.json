@@ -4,77 +4,142 @@
     "abort": {
       "already_configured": "Device is already configured",
       "reconfigure_successful": "Reconfiguration successful",
+      "reauth_successful": "Reauthentication successful",
       "already_in_progress": "A setup is already in progress for this integration"
     },
     "error": {
       "cannot_connect": "Failed to connect",
       "invalid_auth": "Invalid authentication",
       "invalid_settings": "Invalid settings",
-      "unknown": "Unexpected error"
+      "unknown": "Unexpected error",
+      "invalid_formula": "Could not read this formula",
+      "unsupported_index": "This formula uses another index than the one selected (for example a non-zero Endex term). That is not supported.",
+      "no_rates": "Enter at least one formula",
+      "index_unavailable": "Could not fetch the public index values. Try again later."
     },
     "step": {
       "user": {
-        "title": "My Luminus - Add device",
-        "data": {          
-          "password": "Password",
-          "username": "Username"
+        "title": "My Luminus - Add",
+        "description": "How should prices be fetched?",
+        "menu_options": {
+          "formula": "Calculate from my contract formula (no login)",
+          "login": "Log in to My Luminus"
+        }
+      },
+      "login": {
+        "title": "My Luminus - Log in",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "formula": {
+        "title": "Contract formula",
+        "description": "Copy the price formulas from the 'Tariff formulas' section of your Luminus contract, for example `0,1090 x Belpex + 4,1952`. Fill in only the rates you have and leave the others empty. Index values come from the public Luminus Business market page, so no login is needed.",
+        "data": {
+          "name": "Name",
+          "index_type": "Index used in your formula",
+          "formula_unit": "Unit of the formula result",
+          "vat_percent": "VAT",
+          "fixed_fee": "Fixed fee (EUR/year, incl. VAT)",
+          "single": "Single meter",
+          "dual_day": "Dual meter - peak/day",
+          "dual_night": "Dual meter - off-peak/night",
+          "exclusive_night": "Exclusive night",
+          "injection_single": "Injection - single",
+          "injection_dual_day": "Injection - peak/day",
+          "injection_dual_night": "Injection - off-peak/night"
+        },
+        "data_description": {
+          "index_type": "ComfyFlex and similar contracts use the quarterly Belpex average.",
+          "formula_unit": "Recent contracts give c€/kWh (e.g. + 4,1952). Older formulas like 0.0010881 x Belpex + 0.014342 give EUR/kWh.",
+          "vat_percent": "Applied to consumption prices, not to injection."
         }
       },
       "reconfigure": {
-		  "title": "Select meter rates",
-		  "description": "Select a rate for each EAN number."
+        "title": "Update password",
+        "description": "Enter the My Luminus password for {username}.",
+        "data": {
+          "password": "Password"
+        }
       },
-	  "settings": {
-		  "title": "Select meter rates",
-		  "description": "Select a rate for each EAN number."
-	  }
+      "reauth_confirm": {
+        "title": "Luminus login failed",
+        "description": "Luminus rejected the stored password for {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "settings": {
+        "title": "Select meter rates",
+        "description": "Select a rate for each EAN number."
+      }
     }
-  }, 
+  },
   "entity": {
-	"sensor": {
-	  "product_name": { 
-		"name": "Name of product" 
-	  },
-	  "dual_day": { 
-		"name": "Dual day" 
-	  },
-	  "dual_night": { 
-		"name": "Dual night" 
-	  },
-	  "exclusive_night": { 
-		"name": "Exclusive night" 
-	  },
-	  "fixed": { 
-		"name": "Fixed" 
-	  },
-	  "injection_dual_day": { 
-		"name": "Injection dual day" 
-	  },
-	  "injection_dual_night": { 
-		"name": "Injection dual night" 
-	  },
-	  "injection_single": { 
-		"name": "Injection single" 
-	  },
-	  "single": { 
-		"name": "Single" 
-	  },
-	  "single_day": { 
-		"name": "Single day" 
-	  },
-	  "last_update": {
-		"name": "Last update"
-	  }
-	}
+    "sensor": {
+      "product_name": {
+        "name": "Name of product"
+      },
+      "dual_day": {
+        "name": "Dual day"
+      },
+      "dual_night": {
+        "name": "Dual night"
+      },
+      "exclusive_night": {
+        "name": "Exclusive night"
+      },
+      "fixed": {
+        "name": "Fixed"
+      },
+      "injection_dual_day": {
+        "name": "Injection dual day"
+      },
+      "injection_dual_night": {
+        "name": "Injection dual night"
+      },
+      "injection_single": {
+        "name": "Injection single"
+      },
+      "single": {
+        "name": "Single"
+      },
+      "single_day": {
+        "name": "Single day"
+      },
+      "last_update": {
+        "name": "Last update"
+      },
+      "index_value": {
+        "name": "Index value"
+      },
+      "index_period": {
+        "name": "Index period"
+      }
+    }
   },
   "selector": {
     "meter_type_selector": {
-	  "options": {
+      "options": {
         "dual": "Dual",
         "single": "Single",
         "seasonal": "Seasonal",
-		"dual_exclusive_night": "Dual exclusive night",
-		"single_exclusive_night": "Single exclusive night"
+        "dual_exclusive_night": "Dual exclusive night",
+        "single_exclusive_night": "Single exclusive night"
+      }
+    },
+    "index_type_selector": {
+      "options": {
+        "belpex_quarter": "Belpex - quarterly average (previous quarter)",
+        "belpex_month": "Belpex - monthly (previous month)",
+        "ttf_month": "TTF day-ahead - monthly (gas)"
+      }
+    },
+    "formula_unit_selector": {
+      "options": {
+        "cent_per_kwh": "c€/kWh",
+        "eur_per_kwh": "EUR/kWh"
       }
     }
   }

@@ -10,9 +10,10 @@ from homeassistant.const import (
     CONF_USERNAME,
 )
 from homeassistant.core import DOMAIN, HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt
-from .api import API, APIConnectionError
+from .api import API, APIAuthError, APIConnectionError
 from .const import DEFAULT_SCAN_INTERVAL, USE_MOCK_DATA
 import logging
 
@@ -40,6 +41,7 @@ class LuminusCoordinator(DataUpdateCoordinator):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=config_entry,
             name=f"{DOMAIN} ({config_entry.unique_id})",
             # Method to call on every update interval.
             update_method=self.async_update_data,
@@ -88,8 +90,10 @@ class LuminusCoordinator(DataUpdateCoordinator):
             #await self.hass.async_add_executor_job(self.api.logout)
             _LOGGER.info('Data updated.')
             
+        except APIAuthError as err:
+            raise ConfigEntryAuthFailed(f"Luminus login failed: {err}") from err
         except APIConnectionError as err:
-            
+
             if self.data is None:
                 _LOGGER.error(err)
                 raise UpdateFailed(err) from err

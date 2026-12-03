@@ -15,8 +15,9 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from .const import DOMAIN
+from .const import CONF_SOURCE, DOMAIN, SOURCE_FORMULA
 from .coordinator import LuminusCoordinator
+from .formula_coordinator import LuminusFormulaCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,7 +47,10 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: MyConfigEntry) ->
     # Initialise the coordinator that manages data updates from your api.
     # This is defined in coordinator.py
     # ----------------------------------------------------------------------------
-    coordinator = LuminusCoordinator(hass, config_entry)
+    if config_entry.data.get(CONF_SOURCE) == SOURCE_FORMULA:
+        coordinator = LuminusFormulaCoordinator(hass, config_entry)
+    else:
+        coordinator = LuminusCoordinator(hass, config_entry)
 
     # ----------------------------------------------------------------------------
     # Perform an initial data load from api.

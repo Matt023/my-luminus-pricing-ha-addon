@@ -23,5 +23,27 @@ Manual:
 4. Enter your My Luminus username and password.
 5. Assign EAN devices to areas
 
+## Formula mode (no login)
+Since November 2026 the My Luminus login page shows a captcha, so the login mode can no longer sign in automatically.
+Formula mode avoids the login completely: it applies the tariff formulas from your contract to the public index values on the [Luminus Business market page](https://my.luminusbusiness.be/market-info/en/indices-overview).
+
+1. Add "My Luminus - Pricing" and choose **Calculate from my contract formula (no login)**.
+2. Open your contract (Bijzondere voorwaarden / Conditions particulières) and find the section **Tariefformules / Formules tarifaires**.
+3. Pick the index your formula uses:
+   - **Belpex - quarterly average**: e.g. ComfyFlex contracts ("Uw tarief wordt elk kwartaal geïndexeerd"). The previous quarter's average is used.
+   - **Belpex - monthly**: formulas with `Belpex RLP M`. The previous month's value is used.
+   - **TTF day-ahead - monthly**: gas formulas with `TTF DAH RLP M`.
+4. Paste the formula for each rate you have, exactly as printed, e.g. `0,1090 x Belpex + 0,0000 x Endex 1-0-3 + 4,1952`. Leave the other rates empty.
+5. Choose the unit of the formula result: recent contracts use c€/kWh, older formulas such as `0.0010881 x Belpex RLP M + 0.014342` use EUR/kWh.
+6. Keep VAT at 6% unless your contract says otherwise. Injection rates are calculated without VAT.
+
+The integration refreshes the index every 6 hours and exposes the index value and period as extra sensors.
+
+Limitations:
+- Formula coefficients are printed rounded on the contract, so a calculated price can differ by about 0.01 c€/kWh from the printed price.
+- The public monthly values are plain averages. For `RLP`-weighted indices the result is a close approximation.
+- Terms with a non-zero Endex factor are not supported.
+- When your contract or formula changes, update it via **Reconfigure** on the integration.
+
 ## Configure energy cost in Energy dashboard settings
 Configure your grid consumption and bind the costs of consumed energy with one of the exposed Luminus pricing entities.

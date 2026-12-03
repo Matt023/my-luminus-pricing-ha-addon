@@ -40,10 +40,13 @@ async def async_setup_entry(
     # ----------------------------------------------------------------------------
 
     sensors = []
-    skipProps = ['device_id', 'device_name', 'device_type', 'product_name', 'ean', 'meter_type', 'last_update']
+    skipProps = ['device_id', 'device_name', 'display_name', 'device_type', 'product_name', 'ean', 'meter_type', 'last_update', 'indexValue', 'indexPeriod']
     for device in coordinator.data:
         sensors.append(LuminusBaseSensor(coordinator, device, 'product_name'))
         sensors.append(DateTimeSensor(coordinator, device, 'last_update'))
+        if 'indexValue' in device:
+            sensors.append(IndexValueSensor(coordinator, device, 'indexValue'))
+            sensors.append(LuminusBaseSensor(coordinator, device, 'indexPeriod'))
         for propName, price in device.items():
             # Skip meta properties
             if(propName in skipProps):
@@ -81,6 +84,14 @@ class YearlyPriceSensor(LuminusBaseSensor):
     _attr_native_unit_of_measurement = 'EUR/year'
     _attr_suggested_display_precision = 2
     _attr_icon = "mdi:cash"
+
+class IndexValueSensor(LuminusBaseSensor):
+
+    _attr_state_class  = SensorStateClass.MEASUREMENT
+    _attr_device_class = None
+    _attr_native_unit_of_measurement = 'EUR/MWh'
+    _attr_suggested_display_precision = 2
+    _attr_icon = "mdi:chart-line"
 
 class EnergyPriceSensor(LuminusBaseSensor):
 
