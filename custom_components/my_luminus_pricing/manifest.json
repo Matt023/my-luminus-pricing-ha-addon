@@ -1,11 +1,11 @@
 {
   "domain": "my_luminus_pricing",
   "name": "My Luminus - Pricing",
-  "codeowners": ["@VinzzB"],
+  "codeowners": ["@Matt023", "@VinzzB"],
   "config_flow": true,
-  "documentation": "https://github.com/VinzzB/my-luminus-pricing-ha-addon",
+  "documentation": "https://github.com/Matt023/my-luminus-pricing-ha-addon",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/VinzzB/my-luminus-pricing-ha-addon/issues",
+  "issue_tracker": "https://github.com/Matt023/my-luminus-pricing-ha-addon/issues",
   "single_config_entry": false,
   "version": "1.1.0"
 }
