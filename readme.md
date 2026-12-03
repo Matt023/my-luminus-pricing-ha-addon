@@ -1,4 +1,7 @@
 # My Luminus - Pricing (Unofficial add-on)
+
+> This is a fork of [VinzzB/my-luminus-pricing-ha-addon](https://github.com/VinzzB/my-luminus-pricing-ha-addon), the original integration by [@VinzzB](https://github.com/VinzzB). The fork adds a login-free formula mode (see [Formula mode](#formula-mode-no-login)) and fixes for the login, reconfigure and re-authentication flows.
+
 - Get gas and electricity prcing from your active contracts in My Luminus (only for variable or fixed rates).
 - Adds a HA device for each EAN meter.
 - Daily data refresh.
