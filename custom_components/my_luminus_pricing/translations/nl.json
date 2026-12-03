@@ -51,7 +51,7 @@
 					"injection_dual_night": "Injectie - daluren"
 				},
 				"data_description": {
-					"index_type": "ComfyFlex en gelijkaardige contracten gebruiken het kwartaalgemiddelde van Belpex.",
+					"index_type": "ComfyFlex en gelijkaardige contracten gebruiken het kwartaalgemiddelde (Belpex voor elektriciteit, TTF voor gas).",
 					"formula_unit": "Recente contracten geven c€/kWh (bv. + 4,1952). Oudere formules zoals 0.0010881 x Belpex + 0.014342 geven EUR/kWh.",
 					"vat_percent": "Wordt toegepast op afname, niet op injectie."
 				}
@@ -151,6 +151,7 @@
 			"options": {
 				"belpex_quarter": "Belpex - kwartaalgemiddelde (vorig kwartaal)",
 				"belpex_month": "Belpex - maandelijks (vorige maand)",
+				"ttf_quarter": "TTF day-ahead - kwartaalgemiddelde (gas, vorig kwartaal)",
 				"ttf_month": "TTF day-ahead - maandelijks (gas)"
 			}
 		},

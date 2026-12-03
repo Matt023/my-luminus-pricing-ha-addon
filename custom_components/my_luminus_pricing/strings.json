@@ -51,7 +51,7 @@
           "injection_dual_night": "Injection - off-peak/night"
         },
         "data_description": {
-          "index_type": "ComfyFlex and similar contracts use the quarterly Belpex average.",
+          "index_type": "ComfyFlex and similar contracts use the quarterly average (Belpex for electricity, TTF for gas).",
           "formula_unit": "Recent contracts give c€/kWh (e.g. + 4,1952). Older formulas like 0.0010881 x Belpex + 0.014342 give EUR/kWh.",
           "vat_percent": "Applied to consumption prices, not to injection."
         }
@@ -133,6 +133,7 @@
       "options": {
         "belpex_quarter": "Belpex - quarterly average (previous quarter)",
         "belpex_month": "Belpex - monthly (previous month)",
+        "ttf_quarter": "TTF day-ahead - quarterly average (gas, previous quarter)",
         "ttf_month": "TTF day-ahead - monthly (gas)"
       }
     },

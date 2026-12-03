@@ -51,7 +51,7 @@
 					"injection_dual_night": "Injection - heures creuses"
 				},
 				"data_description": {
-					"index_type": "ComfyFlex et les contrats similaires utilisent la moyenne trimestrielle du Belpex.",
+					"index_type": "ComfyFlex et les contrats similaires utilisent la moyenne trimestrielle (Belpex pour l'électricité, TTF pour le gaz).",
 					"formula_unit": "Les contrats récents donnent des c€/kWh (p. ex. + 4,1952). Les anciennes formules comme 0.0010881 x Belpex + 0.014342 donnent des EUR/kWh.",
 					"vat_percent": "Appliquée au prélèvement, pas à l'injection."
 				}
@@ -148,6 +148,7 @@
 			"options": {
 				"belpex_quarter": "Belpex - moyenne trimestrielle (trimestre précédent)",
 				"belpex_month": "Belpex - mensuel (mois précédent)",
+				"ttf_quarter": "TTF day-ahead - moyenne trimestrielle (gaz, trimestre précédent)",
 				"ttf_month": "TTF day-ahead - mensuel (gaz)"
 			}
 		},

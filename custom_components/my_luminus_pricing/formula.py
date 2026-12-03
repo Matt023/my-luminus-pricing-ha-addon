@@ -14,8 +14,11 @@ INDICES_URL = "https://my.luminusbusiness.be/market-info/en/indices-overview"
 
 INDEX_BELPEX_QUARTER = "belpex_quarter"
 INDEX_BELPEX_MONTH = "belpex_month"
+INDEX_TTF_QUARTER = "ttf_quarter"
 INDEX_TTF_MONTH = "ttf_month"
-INDEX_TYPES = [INDEX_BELPEX_QUARTER, INDEX_BELPEX_MONTH, INDEX_TTF_MONTH]
+INDEX_TYPES = [INDEX_BELPEX_QUARTER, INDEX_BELPEX_MONTH, INDEX_TTF_QUARTER, INDEX_TTF_MONTH]
+QUARTERLY_INDEX_TYPES = {INDEX_BELPEX_QUARTER, INDEX_TTF_QUARTER}
+GAS_INDEX_TYPES = {INDEX_TTF_QUARTER, INDEX_TTF_MONTH}
 
 UNIT_CENT_PER_KWH = "cent_per_kwh"
 UNIT_EUR_PER_KWH = "eur_per_kwh"
@@ -34,19 +37,21 @@ RATE_KEYS = {
 _SERIES_LABEL = {
     INDEX_BELPEX_QUARTER: "Belpex",
     INDEX_BELPEX_MONTH: "Belpex",
+    INDEX_TTF_QUARTER: "TTF_DAH",
     INDEX_TTF_MONTH: "TTF_DAH",
 }
 
 _INDEX_SYMBOL = {
     INDEX_BELPEX_QUARTER: "B",
     INDEX_BELPEX_MONTH: "B",
+    INDEX_TTF_QUARTER: "T",
     INDEX_TTF_MONTH: "T",
 }
 
 _INDEX_NAME_PATTERN = re.compile(
-    r"belpex(?:\s*rlp)?(?:\s*m)?(?:\s*inj)?"
-    r"|ttf(?:\s*dah)?(?:\s*rlp)?(?:\s*m)?"
-    r"|endex(?:\s*be)?\s*[0-9][0-9\-]*"
+    r"(?P<forward>(?:endex|ttf)(?:\s*be)?\s*[0-9][0-9\-]*)"
+    r"|(?P<belpex>belpex(?:\s*rlp)?(?:\s*m)?(?:\s*inj)?)"
+    r"|(?P<ttf>ttf(?:\s*dahw?)?(?:\s*rlp)?(?:\s*m)?)"
 )
 _TERM_PATTERN = re.compile(r"\s*([+-]?)\s*(\d+(?:\.\d+)?)\s*(?:[x*]\s*([BTE]))?\s*")
 
@@ -80,7 +85,7 @@ def parse_formula(text: str, index_type: str) -> Formula:
     normalized = text.lower().replace(",", ".").replace("×", "x")
     normalized = re.sub(r"\[[^\]]*\]", "", normalized)
     normalized = _INDEX_NAME_PATTERN.sub(
-        lambda m: "B" if m.group(0).startswith("belpex") else "T" if m.group(0).startswith("ttf") else "E",
+        lambda m: "B" if m.group("belpex") else "T" if m.group("ttf") else "E",
         normalized,
     )
     normalized = normalized.strip()
@@ -150,14 +155,14 @@ def select_index_value(series: dict[str, dict[str, float]], index_type: str, tod
     values = series.get(_SERIES_LABEL[index_type], {})
     current_month = f"{today.year:04d}-{today.month:02d}"
 
-    if index_type == INDEX_BELPEX_QUARTER:
+    if index_type in QUARTERLY_INDEX_TYPES:
         year, quarter = today.year, (today.month - 1) // 3 + 1
         for _ in range(8):
             year, quarter = (year - 1, 4) if quarter == 1 else (year, quarter - 1)
             months = [f"{year:04d}-{(quarter - 1) * 3 + offset:02d}" for offset in (1, 2, 3)]
             if all(m in values for m in months):
                 return IndexValue(round(sum(values[m] for m in months) / 3, 3), f"{year}-Q{quarter}")
-        raise IndexUnavailableError("No complete quarter of Belpex values available")
+        raise IndexUnavailableError(f"No complete quarter of {_SERIES_LABEL[index_type]} values available")
 
     known = sorted(m for m in values if m < current_month)
     if not known:

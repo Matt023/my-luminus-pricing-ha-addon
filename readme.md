@@ -35,6 +35,7 @@ Formula mode avoids the login completely: it applies the tariff formulas from yo
 3. Pick the index your formula uses:
    - **Belpex - quarterly average**: e.g. ComfyFlex contracts ("Uw tarief wordt elk kwartaal geïndexeerd"). The previous quarter's average is used.
    - **Belpex - monthly**: formulas with `Belpex RLP M`. The previous month's value is used.
+   - **TTF day-ahead - quarterly average**: e.g. ComfyFlex Gas (`0,1000 x TTF DAHW + 0,0000 x TTF 1-0-3 + 1,6933`). The previous quarter's average is used.
    - **TTF day-ahead - monthly**: gas formulas with `TTF DAH RLP M`.
 4. Paste the formula for each rate you have, exactly as printed, e.g. `0,1090 x Belpex + 0,0000 x Endex 1-0-3 + 4,1952`. Leave the other rates empty.
 5. Choose the unit of the formula result: recent contracts use c€/kWh, older formulas such as `0.0010881 x Belpex RLP M + 0.014342` use EUR/kWh.
@@ -45,7 +46,8 @@ The integration refreshes the index every 6 hours and exposes the index value an
 Limitations:
 - Formula coefficients are printed rounded on the contract, so a calculated price can differ by about 0.01 c€/kWh from the printed price.
 - The public monthly values are plain averages. For `RLP`-weighted indices the result is a close approximation.
-- Terms with a non-zero Endex factor are not supported.
+- Terms with a non-zero forward index factor (`Endex 1-0-3`, `TTF 1-0-3`) are not supported.
+- Electricity and gas are separate entries: add the integration once per contract.
 - When your contract or formula changes, update it via **Reconfigure** on the integration.
 
 ## Configure energy cost in Energy dashboard settings

@@ -21,7 +21,7 @@ from .const import (
 )
 from .coordinator import LuminusCoordinator
 from .formula import (
-    INDEX_TTF_MONTH,
+    GAS_INDEX_TYPES,
     RATE_KEYS,
     calculate_price,
     fetch_index_series,
@@ -69,7 +69,7 @@ class LuminusFormulaCoordinator(LuminusCoordinator):
             "device_id": self.device_id,
             "device_name": name,
             "display_name": name,
-            "device_type": "Gas" if index_type == INDEX_TTF_MONTH else "Electricity",
+            "device_type": "Gas" if index_type in GAS_INDEX_TYPES else "Electricity",
             "product_name": name,
             "ean": None,
             "last_update": dt.utcnow(),
